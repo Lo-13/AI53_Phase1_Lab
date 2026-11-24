@@ -26,3 +26,9 @@ what pyproject.toml, uv.lock and .venv/ are for:
 - `.venv/` : l'environnement Python du projet
 
 Engineering checkpoint 2 : non car cela peut toujours varier en fonction des versions etc cependant si on repete dans les meme conditions d'environement c'est bon
+
+
+## Milestone 2 - Extract and track the images
+Engineering checkpoint 3 
+Remote git sauvegarde le code qui permet de faire donctionner
+DVC quand à lui stocke les vrais images dans un autre dossier
