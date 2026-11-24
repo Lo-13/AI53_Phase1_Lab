@@ -13,18 +13,32 @@ def set_reproducibility(seed: int) -> None:
     """
     random.seed(seed)
     # TODO: NumPy
+    np.random.seed(seed)
     # TODO: PyTorch CPU
+    torch.manual_seed(seed)
     # TODO: CUDA, if available
     # TODO: cuDNN deterministic / benchmark flags
+    if torch.cuda.is_available():
+        torch.cuda.manual_seed_all(seed)
+    
+    
+    
 
 
 def seed_worker(worker_id: int) -> None:
     """Seed a DataLoader worker from PyTorch's worker seed."""
     # TODO: implement worker seeding for NumPy and Python random.
+    worker_seed = torch.initial_seed() % (2**32)
+    random.seed(worker_seed)
+    np.random.seed(worker_seed)
     pass
 
 
 def make_generator(seed: int) -> torch.Generator:
     """Return a seeded torch.Generator used for deterministic shuffling."""
     # TODO
-    return torch.Generator()
+    g = torch.Generator()
+
+    g.manual_seed(seed)
+    
+    return g

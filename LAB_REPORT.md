@@ -17,4 +17,12 @@ AI53 - Lab report
 
 Dans notre situation le`model.pt` qui fonctionne prove seulement que l'entraînement est fini. Il ne donne pas les details, pas quel code, quelles données, quels paramètres, quelle graine ni avec quelles versions de logiciels ils l'ont produit. Sans ça, on ne peut pas refaire l'expérience ni obtenir le même résultat, cela est donc mauvais si on veut faire une vrai experience.
 
+## Milestone 1 - Make training repeatable
 
+what pyproject.toml, uv.lock and .venv/ are for:
+
+- `pyproject.toml` rassemble tout ce qui est necessaire pour faire tourner le projet avec les versions tolérés pour les paquets
+- `uv.lock` permet que tout le monde ait le même environnement.
+- `.venv/` : l'environnement Python du projet
+
+Engineering checkpoint 2 : non car cela peut toujours varier en fonction des versions etc cependant si on repete dans les meme conditions d'environement c'est bon
